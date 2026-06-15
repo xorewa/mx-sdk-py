@@ -398,8 +398,6 @@ def _decode_text(value: str) -> str:
             return bytes.fromhex(value).decode("utf-8")
     except ValueError:
         return value
-    except UnicodeDecodeError:
-        return value
     return value
 
 

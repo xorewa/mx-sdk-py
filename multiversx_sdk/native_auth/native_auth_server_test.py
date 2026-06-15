@@ -6,6 +6,7 @@ import pytest
 import requests
 
 from multiversx_sdk.native_auth.config import NativeAuthServerConfig
+from multiversx_sdk.native_auth.constants import CACHE_VALUE_IMPERSONATED
 from multiversx_sdk.native_auth.errors import (
     NativeAuthInvalidBlockHashError,
     NativeAuthInvalidConfigError,
@@ -662,9 +663,9 @@ class TestNativeAuthServer:
         block_timestamp = self.BLOCK_TIMESTAMP
 
         class NativeAuthCache:
-            def get(self, key: str) -> Optional[str]:
+            def get(self, key: str) -> Optional[Any]:
                 if key == f"impersonate:{address}:{multisig_address}":
-                    return str(1)
+                    return CACHE_VALUE_IMPERSONATED
                 if key == f"block:timestamp:{block_hash}":
                     return str(block_timestamp)
                 if key == "block:timestamp:latest":
