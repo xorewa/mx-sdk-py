@@ -175,11 +175,18 @@ def build_reverse_issuance_lot_data(lot_id: str, reversed_amount_scaled: int, re
     return _join(["reverseIssuanceLot", _string_arg(lot_id), _uint_arg(reversed_amount_scaled), _string_arg(replacement_lot_id)])
 
 
-def build_initiate_retirement_data(retirement_id: str, project_id: str, amount_scaled: int, beneficiary: Address) -> str:
+def build_initiate_retirement_data(
+    retirement_id: str,
+    lot_id: str,
+    project_id: str,
+    amount_scaled: int,
+    beneficiary: Address,
+) -> str:
     return _join(
         [
             "initiateRetirement",
             _string_arg(retirement_id),
+            _string_arg(lot_id),
             _string_arg(project_id),
             _uint_arg(amount_scaled),
             _address_arg(beneficiary),

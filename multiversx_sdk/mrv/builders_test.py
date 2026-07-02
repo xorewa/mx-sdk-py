@@ -57,8 +57,8 @@ def test_build_adjacent_carbon_gsoc_and_reserve_proof_data():
     beneficiary = Address.new_from_hex("06" * 32)
 
     assert (
-        build_initiate_retirement_data("ret-1", "project-1", 1000, beneficiary)
-        == "initiateRetirement@7265742d31@70726f6a6563742d31@03e8@" + ("06" * 32)
+        build_initiate_retirement_data("ret-1", "lot-1", "project-1", 1000, beneficiary)
+        == "initiateRetirement@7265742d31@6c6f742d31@70726f6a6563742d31@03e8@" + ("06" * 32)
     )
     assert build_confirm_retirement_burn_data("ret-1", "txhash") == "confirmRetirementBurn@7265742d31@747868617368"
     assert (
