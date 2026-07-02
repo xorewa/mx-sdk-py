@@ -167,6 +167,16 @@ def _length_prefixed(value: bytes) -> bytes:
     return len(value).to_bytes(4, "big") + value
 
 
+def _list_bytes_arg(values: list[str]) -> str:
+    payload = bytearray()
+    payload.extend(len(values).to_bytes(4, "big"))
+
+    for value in values:
+        payload.extend(_length_prefixed(value.encode("utf-8")))
+
+    return bytes(payload).hex()
+
+
 def build_register_asset_data(
     token_id: str,
     carrier_type: str,
@@ -205,8 +215,8 @@ def build_set_token_policy_data(
             _bool_arg(global_pause),
             _bool_arg(strict_auditor_mode),
             _bool_arg(metadata_protection_enabled),
-            *(_string_arg(value) for value in allowed_investor_classes),
-            *(_string_arg(value) for value in allowed_jurisdictions),
+            _list_bytes_arg(allowed_investor_classes),
+            _list_bytes_arg(allowed_jurisdictions),
         ]
     )
 

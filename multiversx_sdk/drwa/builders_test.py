@@ -25,6 +25,18 @@ from multiversx_sdk.drwa.builders import (
 )
 
 
+def _list_bytes_hex(values: list[str]) -> str:
+    payload = bytearray()
+    payload.extend(len(values).to_bytes(4, "big"))
+
+    for value in values:
+        encoded = value.encode("utf-8")
+        payload.extend(len(encoded).to_bytes(4, "big"))
+        payload.extend(encoded)
+
+    return bytes(payload).hex()
+
+
 def test_build_register_asset_data():
     data = build_register_asset_data(
         token_id="ABC-123",
@@ -85,8 +97,28 @@ def test_build_set_token_policy_data():
     assert (
         data
         == "setTokenPolicy@4142432d313233@01@00@01@00"
-        "@514942@41434352454449544544@5347@5553"
+        f"@{_list_bytes_hex(['QIB', 'ACCREDITED'])}@{_list_bytes_hex(['SG', 'US'])}"
     )
+    assert len(data.split("@")) == 8
+
+
+def test_build_set_token_policy_data_with_empty_allow_lists():
+    data = build_set_token_policy_data(
+        token_id="ABC-123",
+        drwa_enabled=False,
+        global_pause=False,
+        strict_auditor_mode=False,
+        metadata_protection_enabled=False,
+        allowed_investor_classes=[],
+        allowed_jurisdictions=[],
+    )
+
+    assert (
+        data
+        == "setTokenPolicy@4142432d313233@00@00@00@00"
+        f"@{_list_bytes_hex([])}@{_list_bytes_hex([])}"
+    )
+    assert len(data.split("@")) == 8
 
 
 def test_build_register_identity_data():
