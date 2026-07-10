@@ -181,7 +181,6 @@ def build_register_asset_data(
     token_id: str,
     carrier_type: str,
     asset_class: str,
-    policy_id: str,
 ) -> str:
     return _join(
         [
@@ -189,7 +188,6 @@ def build_register_asset_data(
             _string_arg(token_id),
             _string_arg(carrier_type),
             _string_arg(asset_class),
-            _string_arg(policy_id),
         ]
     )
 
@@ -206,6 +204,8 @@ def build_set_token_policy_data(
     metadata_protection_enabled: bool,
     allowed_investor_classes: list[str],
     allowed_jurisdictions: list[str],
+    travel_rule_required: bool = False,
+    sanctions_screening_enabled: bool = False,
 ) -> str:
     return _join(
         [
@@ -217,6 +217,8 @@ def build_set_token_policy_data(
             _bool_arg(metadata_protection_enabled),
             _list_bytes_arg(allowed_investor_classes),
             _list_bytes_arg(allowed_jurisdictions),
+            _bool_arg(travel_rule_required),
+            _bool_arg(sanctions_screening_enabled),
         ]
     )
 
@@ -253,6 +255,12 @@ def build_sync_holder_compliance_data(
     transfer_locked: bool,
     receive_locked: bool,
     auditor_authorized: bool,
+    lock_until_round: int = 0,
+    travel_rule_attested: bool = False,
+    sanctions_cleared: bool = False,
+    sanctions_screening_cid: str = "",
+    ubo_parent_entity: str = "",
+    ownership_pct: int = 0,
 ) -> str:
     return _join(
         [
@@ -267,6 +275,12 @@ def build_sync_holder_compliance_data(
             _bool_arg(transfer_locked),
             _bool_arg(receive_locked),
             _bool_arg(auditor_authorized),
+            _big_int_arg(lock_until_round),
+            _bool_arg(travel_rule_attested),
+            _bool_arg(sanctions_cleared),
+            _string_arg(sanctions_screening_cid),
+            _string_arg(ubo_parent_entity),
+            _big_int_arg(ownership_pct),
         ]
     )
 
@@ -410,7 +424,6 @@ def build_update_asset_data(
     token_id: str,
     carrier_type: str,
     asset_class: str,
-    policy_id: str,
 ) -> str:
     return _join(
         [
@@ -418,7 +431,6 @@ def build_update_asset_data(
             _string_arg(token_id),
             _string_arg(carrier_type),
             _string_arg(asset_class),
-            _string_arg(policy_id),
         ]
     )
 

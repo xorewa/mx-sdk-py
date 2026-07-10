@@ -42,12 +42,11 @@ def test_build_register_asset_data():
         token_id="ABC-123",
         carrier_type="depositary",
         asset_class="bond",
-        policy_id="POLICY-1",
     )
 
     assert (
         data
-        == "registerAsset@4142432d313233@6465706f736974617279@626f6e64@504f4c4943592d31"
+        == "registerAsset@4142432d313233@6465706f736974617279@626f6e64"
     )
 
 
@@ -79,7 +78,7 @@ def test_build_sync_holder_compliance_data():
         data
         == "syncHolderCompliance@4142432d313233@"
         + ("01" * 32)
-        + "@50415353@4f4b@50524f@494e@00@01@00@01"
+        + "@50415353@4f4b@50524f@494e@00@01@00@01@00@00@00@@@00"
     )
 
 
@@ -97,9 +96,9 @@ def test_build_set_token_policy_data():
     assert (
         data
         == "setTokenPolicy@4142432d313233@01@00@01@00"
-        f"@{_list_bytes_hex(['QIB', 'ACCREDITED'])}@{_list_bytes_hex(['SG', 'US'])}"
+        f"@{_list_bytes_hex(['QIB', 'ACCREDITED'])}@{_list_bytes_hex(['SG', 'US'])}@00@00"
     )
-    assert len(data.split("@")) == 8
+    assert len(data.split("@")) == 10
 
 
 def test_build_set_token_policy_data_with_empty_allow_lists():
@@ -116,9 +115,9 @@ def test_build_set_token_policy_data_with_empty_allow_lists():
     assert (
         data
         == "setTokenPolicy@4142432d313233@00@00@00@00"
-        f"@{_list_bytes_hex([])}@{_list_bytes_hex([])}"
+        f"@{_list_bytes_hex([])}@{_list_bytes_hex([])}@00@00"
     )
-    assert len(data.split("@")) == 8
+    assert len(data.split("@")) == 10
 
 
 def test_build_register_identity_data():

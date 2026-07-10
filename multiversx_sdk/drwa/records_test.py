@@ -1,4 +1,5 @@
 import pytest
+import json
 
 from multiversx_sdk.drwa.records import (
     AttestationRecord,
@@ -36,6 +37,52 @@ def test_decode_holder_mirror_record():
     assert record.receive_locked is False
     assert record.auditor_authorized is False
     assert record.policy_version_evaluated == 4
+    assert record.lock_until_round == 0
+    assert record.travel_rule_attested is False
+    assert record.sanctions_cleared is False
+    assert record.sanctions_screening_cid == ""
+    assert record.ubo_parent_entity == ""
+    assert record.ownership_pct == 0
+
+
+def test_decode_json_holder_mirror_record_with_extension_fields():
+    body = json.dumps({
+        "holder_policy_version": 7,
+        "kyc_status": "approved",
+        "aml_status": "clear",
+        "investor_class": "QIB",
+        "jurisdiction_code": "SG",
+        "expiry_round": 99,
+        "transfer_locked": True,
+        "receive_locked": False,
+        "auditor_authorized": True,
+        "policy_version_evaluated": 4,
+        "lock_until_round": 123,
+        "travel_rule_attested": True,
+        "sanctions_cleared": True,
+        "sanctions_screening_cid": "cid:screening/123",
+        "ubo_parent_entity": "entity:parent-1",
+        "ownership_pct": 2500,
+    }).encode("utf-8")
+
+    record = decode_holder_mirror_record(body)
+
+    assert record.holder_policy_version == 7
+    assert record.kyc_status == "approved"
+    assert record.aml_status == "clear"
+    assert record.investor_class == "QIB"
+    assert record.jurisdiction_code == "SG"
+    assert record.expiry_round == 99
+    assert record.transfer_locked is True
+    assert record.receive_locked is False
+    assert record.auditor_authorized is True
+    assert record.policy_version_evaluated == 4
+    assert record.lock_until_round == 123
+    assert record.travel_rule_attested is True
+    assert record.sanctions_cleared is True
+    assert record.sanctions_screening_cid == "cid:screening/123"
+    assert record.ubo_parent_entity == "entity:parent-1"
+    assert record.ownership_pct == 2500
 
 
 def test_decode_holder_profile_record():
