@@ -137,7 +137,12 @@ def _json_int(value: object) -> int:
         return 0
     if isinstance(value, bool):
         raise ValueError(f"invalid integer value {value}")
-    return int(value)
+    # JSON number fields emitted by the API are integers or decimal strings.
+    # A float would silently truncate, which is unsafe for versions, rounds,
+    # and ownership basis points.
+    if isinstance(value, (int, str)):
+        return int(value)
+    raise ValueError(f"invalid integer value {value}")
 
 
 def _json_optional_int(value: object) -> Optional[int]:

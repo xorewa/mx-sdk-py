@@ -84,7 +84,7 @@ from multiversx_sdk.multisig import (
     SendTransferExecuteEsdt,
     UserRole,
 )
-from multiversx_sdk.mrv import (
+from multiversx_sdk.mrv import (  # noqa: F401 - public SDK re-exports
     MrvDenial,
     decode_mrv_denial,
     is_mrv_failure,

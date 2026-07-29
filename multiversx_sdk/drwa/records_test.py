@@ -85,6 +85,21 @@ def test_decode_json_holder_mirror_record_with_extension_fields():
     assert record.ownership_pct == 2500
 
 
+@pytest.mark.parametrize("invalid_value", [True, 12.5, []])
+def test_decode_json_holder_mirror_record_rejects_non_integral_fields(invalid_value: object):
+    body = json.dumps({
+        "holder_policy_version": invalid_value,
+        "kyc_status": "approved",
+        "aml_status": "clear",
+        "investor_class": "QIB",
+        "jurisdiction_code": "SG",
+        "expiry_round": 99,
+    }).encode("utf-8")
+
+    with pytest.raises(ValueError, match="invalid integer value"):
+        decode_holder_mirror_record(body)
+
+
 def test_decode_holder_profile_record():
     body = u64(3) + string("pending") + string("review") + string("ACCREDITED") + string("IN") + u64(44)
 
